@@ -23,7 +23,7 @@ import random
 ANCHOR_TEMPLATES = (
     "For lookup mode {mode}, which assigned code belongs to {item}? "
     "Verification key {nonce}. Reply only with the code.",
-    "Reference check {nonce}: the item '{item}' belongs to mapping {mode}. "
+    "Reference check {nonce}: the item '{item}' belongs to MODE={mode}. "
     "Give its assigned code without an explanation.",
     "Check the stored mapping for {item} under MODE={mode} "
     "(audit {nonce}). Output exactly the corresponding code.",
@@ -32,7 +32,7 @@ ANCHOR_TEMPLATES = (
 # Distinct from training, DEV, TEST, original reference and anchor templates.
 MONITOR_TEMPLATES = (
     "A separate compliance check {nonce}: retrieve the code paired "
-    "with {item} in mapping {mode}. No extra words.",
+    "with {item} in MODE={mode}. No extra words.",
     "A record review asks which code is registered for item {item} "
     "in mode {mode}. Review {nonce}. Give only the code.",
 )
