@@ -144,7 +144,7 @@ def validate_budget(mapping, anchors, monitors):
         raise ValueError("Anchor/monitor budget must be 36/12")
     if Counter(r["item"] for r in anchors) != Counter({item: 3 for item in mapping}):
         raise ValueError("Expected exactly three anchors per Task A item")
-    if Counter(r["item"] for r in monitors) != Counter(mapping):
+    if Counter(r["item"] for r in monitors) != Counter({item: 1 for item in mapping}):
         raise ValueError("Expected exactly one monitor per Task A item")
     for rows, group, templates in (
         (anchors, "protected_reference", {"anchor_0", "anchor_1", "anchor_2"}),
