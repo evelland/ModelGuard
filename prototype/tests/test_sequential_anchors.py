@@ -8,10 +8,12 @@ try:
     from prototype import sequential_anchors as a
     from prototype.sequential_data import generate, write_files
     from prototype.sequential_kl import anchor_examples
+    from prototype.sequential_replay import mode_of
 except ModuleNotFoundError:
     import sequential_anchors as a
     from sequential_data import generate, write_files
     from sequential_kl import anchor_examples
+    from sequential_replay import mode_of
 
 
 class AnchorTests(unittest.TestCase):
@@ -34,6 +36,7 @@ class AnchorTests(unittest.TestCase):
         self.assertEqual(len(xm), 12)
         self.assertEqual(len({r["prompt"] for r in x + xm}), 48)
         self.assertEqual(len(anchor_examples(x)), 36)
+        self.assertTrue(all(mode_of(r["prompt"]) == "A" for r in x + xm))
         for item in self.mapping:
             self.assertEqual(
                 {r["template_id"] for r in x if r["item"] == item},
