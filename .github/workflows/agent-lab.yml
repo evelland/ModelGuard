@@ -1,0 +1,21 @@
+name: Agent Lab checks
+on:
+  pull_request:
+    paths:
+      - 'agent_lab/**'
+      - '.github/workflows/agent-lab.yml'
+  workflow_dispatch:
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile
+        run: python -m compileall -q agent_lab
+      - name: Tests
+        run: python -m unittest discover -s agent_lab -p 'test_*.py' -v
