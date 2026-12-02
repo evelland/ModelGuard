@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ModelGuard — Agent specialization preview</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,sans-serif;background:#f7f8fa;color:#172032}body{margin:0}
+main{max-width:850px;margin:4rem auto;padding:0 1.25rem}h1{font-size:2.25rem;letter-spacing:-.04em}
+article{background:white;border:1px solid #dde2ea;border-radius:16px;padding:1.75rem;box-shadow:0 6px 24px #12243d0a}
+label{display:block;font-weight:600;margin:1.25rem 0 .5rem}
+textarea,select{width:100%;box-sizing:border-box;border:1px solid #bec9d8;border-radius:8px;padding:.85rem;font:inherit}
+textarea{min-height:220px;resize:vertical}button{background:#182a48;color:white;border:0;padding:.8rem 1.4rem;border-radius:8px;margin:1rem 0;cursor:pointer}
+button:focus,textarea:focus,select:focus{outline:2px solid #4080e0}
+pre{background:#0b172b;color:#e5edf8;padding:1.25rem;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:80px}
+small,.muted{color:#526174;line-height:1.5}
+</style></head>
+<body><main><p class="muted">PENN SENIOR DESIGN · RESEARCH PREVIEW</p>
+<h1>Describe a skill. Build toward a specialist.</h1>
+<p>Paste a <code>SKILL.md</code> or describe an agent harness. The preview validates the input and shows the stages needed for specialization.</p>
+<article><label for="kind">Input type</label><select id="kind"><option value="skill">SKILL.md</option><option value="harness">Agent harness description</option></select>
+<label for="spec">Behavior to specialize</label><textarea id="spec" placeholder="# Example skill&#10;Review code changes and report verified regressions."></textarea>
+<label for="method">Adaptation strategy</label><select id="method"><option value="auto">Compare options later (recommended)</option><option value="prompt">Prompt only</option><option value="lora">LoRA (experimental)</option><option value="weightspace">Weight editing (research only)</option></select>
+<button id="submit" type="button">Preview compilation plan</button>
+<small>No LLM requests or training occur. This local demo does not upload your skill to a cloud service.</small>
+<h2>Plan</h2><pre id="result" aria-live="polite">Your preview will appear here.</pre></article></main>
+<script>
+document.getElementById('submit').addEventListener('click',async()=>{
+ const result=document.getElementById('result'); result.textContent='Inspecting…';
+ try{
+  const response=await fetch('/v1/compilations/plan',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({kind:document.getElementById('kind').value,text:document.getElementById('spec').value,
+   method:document.getElementById('method').value})});
+  const payload=await response.json(); result.textContent=JSON.stringify(payload,null,2);
+ }catch(error){result.textContent=String(error)}
+});
+</script></body></html>
