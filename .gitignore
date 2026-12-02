@@ -10,16 +10,18 @@ venv/
 .env.*
 !.env.example
 
-# notebooks / OS / editors
+# editors / OS
 .ipynb_checkpoints/
 .DS_Store
 .vscode/
 
-# model/data/artifact files (use external versioned storage)
+# generated outputs, model/data artifacts
 checkpoints/
 models/
 data/
 artifacts/
+runs/
+outputs/
 wandb/
 mlruns/
 *.safetensors
@@ -29,6 +31,6 @@ mlruns/
 *.bin
 *.parquet
 
-# keys
+# secrets
 *.pem
 *.key

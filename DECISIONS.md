@@ -1,5 +1,15 @@
 # Decisions Log
 
+## 2026-12-01 — Platform refocus and team boundaries
+- **Status:** Accepted direction for a draft architecture; implementation/research methods remain under evaluation.
+- **Decision:** Reframe ModelGuard as a human-accessible agent-specialization platform. Input is a `SKILL.md` or harness description; candidate adaptation paths are prompting, LoRA, and separately evaluated weight-space approaches.
+- **Reason:** The earlier SAE-preservation hypothesis did not establish stable behavioral controls; synthetic Skill-to-LoRA experiments support a more promising product hypothesis, but not real-world reliability.
+- **Scope:** Separate website, CLI/API, compiler and verification, fine-tuning, weight-space research, evaluation, orchestration, and delivery. Preserve historical work and require independent benchmarks before claims.
+- **Status caveat:** GitHub PR #23 scaffolds a local preview only. The local `skill-to-lora` implementation and draft agent_lab PR #22 are not merged into `main`.
+- **Open decisions:** workstream maintainers, approved dataset contracts, first real agent benchmark, API/compute budget, delivery target, and official faculty deadlines.
+
+## Historical decisions (retained)
+
 Do not treat open hypotheses as confirmed decisions. Add a dated entry when the team agrees to a consequential choice.
 
 ## Accepted context (from initial proposal)
